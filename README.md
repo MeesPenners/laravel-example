@@ -85,6 +85,11 @@ The same checks run in GitHub Actions on every pull request to `main` and `devel
 - [Architecture](docs/architecture.md)
 - [Database](docs/database.md)
 - [Architecture Decision Records](docs/adr/)
+- [Testing](docs/testing.md)
+- [Logging](docs/logging.md)
+- [Hosting and deployment](docs/deployment.md)
+- [Privacy](docs/privacy.md)
+- [Handover note](docs/handover.md)
 - [Changelog](CHANGELOG.md)
 
 ## Contacts
