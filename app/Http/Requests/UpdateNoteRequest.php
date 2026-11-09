@@ -11,6 +11,7 @@ class UpdateNoteRequest extends FormRequest
         return $this->user()->can('update', $this->route('note'));
     }
 
+    /** @return array<string, array<int, string>> */
     public function rules(): array
     {
         return [
