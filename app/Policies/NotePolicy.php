@@ -8,31 +8,31 @@ use App\Models\User;
 class NotePolicy
 {
     /**
-     * Determine whether the user can view any models.
+     * Every logged-in user may see their own list of notes.
      */
     public function viewAny(User $user): bool
     {
-        return false;
+        return true;
     }
 
     /**
-     * Determine whether the user can view the model.
+     * Only the owner may view a note.
      */
     public function view(User $user, Note $note): bool
     {
-        return false;
+        return $note->user_id === $user->id;
     }
 
     /**
-     * Determine whether the user can create models.
+     * Every logged-in user may create notes.
      */
     public function create(User $user): bool
     {
-        return false;
+        return true;
     }
 
     /**
-     * Determine whether the user can update the model.
+     * Only the owner may update a note.
      */
     public function update(User $user, Note $note): bool
     {
@@ -40,15 +40,15 @@ class NotePolicy
     }
 
     /**
-     * Determine whether the user can delete the model.
+     * Only the owner may delete a note.
      */
     public function delete(User $user, Note $note): bool
     {
-        return false;
+        return $note->user_id === $user->id;
     }
 
     /**
-     * Determine whether the user can restore the model.
+     * Notes are not soft deleted, so restoring is not possible.
      */
     public function restore(User $user, Note $note): bool
     {
@@ -56,7 +56,7 @@ class NotePolicy
     }
 
     /**
-     * Determine whether the user can permanently delete the model.
+     * Notes are not soft deleted, so permanent deletion is not separate.
      */
     public function forceDelete(User $user, Note $note): bool
     {
