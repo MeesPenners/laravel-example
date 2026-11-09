@@ -42,5 +42,7 @@ jobs:
         run: composer audit && npm audit --audit-level=high
       - name: Secretsscan
         run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.18.4 detect --source /repo -v
+      - name: Install playwright
+        run: npx playwright install --with-deps chromium
       - name: Tests
         run: php artisan test --coverage
